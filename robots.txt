@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://two3six.github.io/nosubcams/sitemap.xml

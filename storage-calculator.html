@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera Storage Calculator: SD Card & NVR Size | NoSubCams</title>
+<meta name="description" content="Free security camera storage calculator. Enter cameras, bitrate, continuous or event recording and days to keep, and see the SD card or NVR drive size you need.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230f5c8c%22/><circle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22white%22/><circle cx=%2216%22 cy=%2216%22 r=%223%22 fill=%22%230f5c8c%22/></svg>">
+<link rel="canonical" href="https://two3six.github.io/nosubcams/storage-calculator.html">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/storage-calculator.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">NoSub<span>Cams</span></a>
+<nav class="main" aria-label="Main">
+<a href="storage-calculator.html" aria-current="page">Storage calculator</a>
+<a href="wyze-without-cam-plus.html">Wyze without Cam Plus</a>
+<a href="cost-calculator.html">5-year cost</a>
+<a href="sd-card-vs-hub-vs-nvr.html">SD vs hub vs NVR</a>
+<a href="about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Camera storage calculator: SD card or NVR drive size</h1>
+<p class="lead">Estimate how much storage your security cameras need, and how many days a card or drive you already own will last.</p>
+
+<div class="card">
+<form class="calc" id="storage-form" onsubmit="return false">
+<div>
+<label for="cams">Number of cameras
+<input type="number" id="cams" min="1" max="64" step="1" value="4" inputmode="numeric"></label>
+</div>
+<div>
+<label for="preset">Bitrate preset
+<select id="preset">
+<option value="custom" data-note="Type the bitrate shown in your camera's stream or video settings.">Custom / enter my own</option>
+<option value="rl810" data-kbps="6144" data-note="Reolink RLC-810A (4K 8MP): main stream default 6,144 kbps. Range 4,096–8,192 kbps. Source [1]." selected>Reolink 4K (RLC-810A), default main stream: 6,144 kbps</option>
+<option value="rlmax" data-kbps="8192" data-note="Reolink lists 8,192 kbps as the maximum clear-mode (main stream) bitrate. Source [3].">Reolink, maximum main-stream bitrate: 8,192 kbps</option>
+<option value="tapo8" data-kbps="3107" data-note="Derived, not published: TP-Link says a 32 GB card holds about 24 h of 8MP (4K) at 15 fps. That works out to roughly 3,100 kbps. Source [4].">Tapo 8MP (4K) at 15 fps, derived: ~3,107 kbps</option>
+<option value="tapo4" data-kbps="1553" data-note="Derived, not published: TP-Link says a 32 GB card holds about 48 h of 4MP (2K) at 15 fps, roughly 1,550 kbps. Source [4].">Tapo 4MP (2K) at 15 fps, derived: ~1,553 kbps</option>
+<option value="tapo2" data-kbps="777" data-note="Derived, not published: TP-Link says a 32 GB card holds about 96 h of 2MP (1080p) at 15 fps, roughly 780 kbps. Source [4].">Tapo 2MP (1080p) at 15 fps, derived: ~777 kbps</option>
+<option value="wyzehd" data-kbps="1553" data-note="Derived, not published: Wyze says a 32 GB card holds about 2 days of HD video (48 h), roughly 1,550 kbps. Source [5].">Wyze HD, derived from Wyze's card estimate: ~1,553 kbps</option>
+</select>
+<small id="preset-note" class="hint"></small></label>
+</div>
+<div>
+<label for="kbps">Bitrate per camera (kbps)
+<input type="number" id="kbps" min="1" step="1" value="6144" inputmode="numeric">
+<small class="hint">Use the main-stream (recording) bitrate from your camera's settings if you know it.</small></label>
+</div>
+<div>
+<label><input type="checkbox" id="substream"> Also record the sub-stream
+<small class="hint">Some NVRs record both streams. Reolink says to add the main and sub-stream bitrates together.<sup><a href="#s2">[2]</a></sup></small></label>
+<div id="sub-wrap" hidden><label for="subkbps" style="margin-top:6px">Sub-stream bitrate (kbps)
+<input type="number" id="subkbps" min="0" step="1" value="256" inputmode="numeric">
+<small class="hint">256 kbps is the RLC-810A's default sub-stream bitrate.<sup><a href="#s1">[1]</a></sup></small></label></div>
+</div>
+<fieldset>
+<legend>Recording mode</legend>
+<label><input type="radio" name="mode" value="continuous" checked> Continuous (24 h/day)</label>
+<label><input type="radio" name="mode" value="events"> Motion / events only</label>
+<div id="events-wrap" hidden style="margin-top:8px">
+<label for="eventhours">Hours of recorded events per camera per day
+<input type="number" id="eventhours" min="0" max="24" step="0.25" value="1" inputmode="decimal">
+<small class="hint"><strong>Assumption:</strong> 1 hour/day is a placeholder, not a measured figure. Busy spots record more, quiet ones less. Change it to match your cameras.</small></label>
+</div>
+</fieldset>
+<div>
+<label for="days">Days of footage to keep
+<input type="number" id="days" min="1" step="1" value="14" inputmode="numeric"></label>
+</div>
+<div>
+<label for="have">Card or drive size you have (GB), optional
+<input type="number" id="have" min="0" step="1" value="256" inputmode="numeric">
+<small class="hint">Enter 0 to skip. 1 TB = 1,024 GB.</small></label>
+</div>
+</form>
+
+<div class="results" aria-live="polite">
+<div class="kv">
+<div><span>Storage used per day, all cameras</span><strong class="big" id="r-perday"></strong></div>
+<div><span>Storage needed for your retention</span><strong class="big" id="r-need"></strong></div>
+<div><span>Smallest common size that fits</span><strong class="big" id="r-size"></strong></div>
+<div><span>Your card/drive lasts about</span><strong class="big" id="r-have"></strong></div>
+</div>
+<p class="small" id="r-detail"></p>
+</div>
+</div>
+
+<h2>How the calculation works</h2>
+<p>Storage per day = bitrate (kbps) × seconds recorded per day ÷ (1,024 × 1,024 × 8). That counts 1 GB as 1,024 MB, the same convention Reolink uses in its published recording-time tables.<sup><a href="#s2">[2]</a></sup><sup><a href="#s6">[6]</a></sup></p>
+<p>Check against the manufacturers' own numbers:</p>
+<ul>
+<li>Reolink's microSD table gives 12.1 hours of continuous recording on a 32 GB card at 6,144 kbps.<sup><a href="#s6">[6]</a></sup> This calculator gives 12.1 hours.</li>
+<li>Reolink's NVR table gives 24 days of continuous recording from 4 cameras at 4,096 kbps on a 4 TB drive.<sup><a href="#s2">[2]</a></sup> This calculator gives 24.3 days.</li>
+</ul>
+<p class="note">These are estimates. Real file sizes change with the scene, motion, frame rate and compression, and the usable space on a card is a little less than its label. Manufacturers say the same: TP-Link notes recording time varies with scene complexity and motion,<sup><a href="#s4">[4]</a></sup> and Reolink says its estimates are for reference only.<sup><a href="#s2">[2]</a></sup> Leave some headroom.</p>
+
+<h2>Picking a card</h2>
+<ul>
+<li>Check your camera's maximum supported card size first. For example, most Wyze cams take up to 256 GB, with a few newer models up to 512 GB,<sup><a href="#s7">[7]</a></sup> and Tapo cameras and hubs generally support up to 512 GB.<sup><a href="#s4">[4]</a></sup></li>
+<li>For continuous recording, TP-Link recommends High Endurance, Max Endurance or Pro Endurance cards rated Class 10 (U1/V10) or higher.<sup><a href="#s4">[4]</a></sup></li>
+</ul>
+<p>Next: compare <a href="sd-card-vs-hub-vs-nvr.html">SD card vs home hub vs NVR</a>, or see the <a href="cost-calculator.html">5-year cost of cloud vs local storage</a>.</p>
+
+<h2>Sources</h2>
+<ol class="sources">
+<li id="s1">Reolink, RLC-810A specifications (code rate: main stream 4,096–8,192 kbps, default 6,144 kbps; sub-stream default 256 kbps): <a href="https://cdn.shopify.com/s/files/1/1615/5577/files/rlc-810a-1741689865274-rlc-810a.pdf?v=1743083442" rel="noopener">spec sheet (PDF)</a></li>
+<li id="s2">Reolink Support, "How Long Can Reolink NVR Record for": <a href="https://support.reolink.com/articles/360006073894-How-Long-Can-Reolink-NVR-Record-for/" rel="noopener">support.reolink.com</a></li>
+<li id="s3">Reolink Support, "What is the Required Bandwidth of Reolink WiFi and PoE Cameras": <a href="https://support.reolink.com/articles/360039324413-What-is-the-Required-Bandwidth-of-Reolink-WiFi-and-PoE-Cameras/" rel="noopener">support.reolink.com</a></li>
+<li id="s4">TP-Link, "microSD Card Compatibility for Tapo and Kasa Security Cameras" (recording hours table, updated Nov 4, 2026): <a href="https://www.tp-link.com/us/support/faq/3048/" rel="noopener">tp-link.com</a></li>
+<li id="s5">Wyze, microSD card product page (32 GB holds approximately 2 days of HD video): <a href="https://global.wyze.com/products/wyze-microsd-card" rel="noopener">global.wyze.com</a></li>
+<li id="s6">Reolink Support, "How Long Can the Micro SD Card in Reolink Cameras Record": <a href="https://support.reolink.com/articles/360007011633-How-Long-Can-the-Micro-SD-Card-in-Reolink-Cameras-Record/" rel="noopener">support.reolink.com</a></li>
+<li id="s7">Wyze Support, "What is the microSD card size limit for my Wyze Cam?": <a href="https://support.wyze.com/hc/en-us/articles/46547872366107-What-is-the-microSD-card-size-limit-for-my-Wyze-Cam" rel="noopener">support.wyze.com</a></li>
+</ol>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<a href="about.html">About</a><a href="disclosure.html">Affiliate disclosure</a><a href="storage-calculator.html">Storage calculator</a><a href="cost-calculator.html">5-year cost calculator</a>
+<p>NoSubCams is an independent research site. We don't claim hands-on testing; every spec and price links to its source. Prices checked December 2026 and may change.</p>
+</div></footer>
+</body>
+</html>

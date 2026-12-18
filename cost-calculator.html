@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5-Year Security Camera Cost Calculator: Cloud vs Local Storage | NoSubCams</title>
+<meta name="description" content="Compare five years of cloud subscription costs (Ring, Wyze, eufy, Arlo, Google Home Premium, Tapo) with one-time local storage. Official plan prices, checked Dec 2026.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230f5c8c%22/><circle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22white%22/><circle cx=%2216%22 cy=%2216%22 r=%223%22 fill=%22%230f5c8c%22/></svg>">
+<link rel="canonical" href="https://two3six.github.io/nosubcams/cost-calculator.html">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/cost-calculator.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">NoSub<span>Cams</span></a>
+<nav class="main" aria-label="Main">
+<a href="storage-calculator.html">Storage calculator</a>
+<a href="wyze-without-cam-plus.html">Wyze without Cam Plus</a>
+<a href="cost-calculator.html" aria-current="page">5-year cost</a>
+<a href="sd-card-vs-hub-vs-nvr.html">SD vs hub vs NVR</a>
+<a href="about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>5-year cost calculator: cloud subscription vs local storage</h1>
+<p class="lead">See what a camera cloud plan costs over five years compared with a one-time local storage setup. Plan prices come from each company's official pricing page, checked Dec 18, 2026.</p>
+
+<div class="card">
+<form class="calc" id="cost-form" onsubmit="return false">
+<div>
+<label for="cams">Number of cameras
+<input type="number" id="cams" min="1" max="64" step="1" value="3" inputmode="numeric"></label>
+</div>
+<div>
+<label for="plan">Cloud plan
+<select id="plan">
+<optgroup label="Ring">
+<option value="ring-solo">Ring Solo: $4.99/mo or $49.99/yr (1 device)</option>
+<option value="ring-multi" selected>Ring Multi: $9.99/mo or $99.99/yr (all devices, one location)</option>
+<option value="ring-pro">Ring Pro: $19.99/mo or $199.99/yr</option>
+</optgroup>
+<optgroup label="Wyze">
+<option value="wyze-plus">Wyze Cam Plus: $3.99/mo or $29.99/yr (per camera, max 3)</option>
+<option value="wyze-unlimited">Wyze Cam Unlimited: $9.99/mo or $99.99/yr</option>
+<option value="wyze-pro">Wyze Cam Unlimited Pro: $19.99/mo or $199.99/yr</option>
+</optgroup>
+<optgroup label="eufy">
+<option value="eufy-basic">eufy Cloud Backup Basic: $3.99/mo or $39.99/yr (1 device)</option>
+<option value="eufy-plus">eufy Cloud Backup Plus: $13.99/mo or $139.99/yr (all devices)</option>
+</optgroup>
+<optgroup label="Arlo">
+<option value="arlo-aware-1">Arlo Smart Aware: $9.99/mo or $95.88/yr (single camera)</option>
+<option value="arlo-aware">Arlo Smart Aware: $19.99/mo or $215.88/yr (unlimited cameras)</option>
+<option value="arlo-secure">Arlo Smart Secure: $29.99/mo or $299.98/yr</option>
+</optgroup>
+<optgroup label="Google / Nest">
+<option value="nest-standard">Google Home Premium Standard: $10/mo or $100/yr</option>
+<option value="nest-advanced">Google Home Premium Advanced: $20/mo or $200/yr</option>
+</optgroup>
+<optgroup label="Tapo">
+<option value="tapo-care">Tapo Care Premium: starting at $3.49/mo or $34.99/yr</option>
+</optgroup>
+<option value="custom">Custom plan…</option>
+</select></label>
+</div>
+<div>
+<label for="billing">Billing
+<select id="billing"><option value="annual" selected>Annual</option><option value="monthly">Monthly</option></select></label>
+</div>
+<div>
+<label for="years">Years to compare
+<input type="number" id="years" min="1" max="10" step="1" value="5" inputmode="numeric"></label>
+</div>
+<div id="custom-wrap" hidden>
+<label for="c-monthly">Custom plan, monthly price ($)
+<input type="number" id="c-monthly" min="0" step="0.01" value="9.99"></label>
+<label for="c-annual" style="margin-top:6px">Custom plan, annual price ($)
+<input type="number" id="c-annual" min="0" step="0.01" value="99.99"></label>
+<label style="margin-top:6px;font-weight:400"><input type="checkbox" id="c-percam"> Price is per camera</label>
+</div>
+
+<div style="grid-column:1/-1"><h3 style="margin:.4em 0 0">Local storage setup (one-time costs you enter)</h3>
+<p class="small" style="margin:.2em 0 0">We don't fill these in: storage prices change often and depend on what you buy. Use the current price from the retailer, and use the <a href="storage-calculator.html">storage calculator</a> to size the card or drive.</p></div>
+<div>
+<label for="l-cards">microSD card price, each ($)
+<input type="number" id="l-cards" min="0" step="0.01" value="0" inputmode="decimal">
+<small class="hint">Leave 0 if your cameras record to a hub or NVR.</small></label>
+</div>
+<div>
+<label for="l-cardcount">Cards per camera over the period
+<input type="number" id="l-cardcount" min="1" step="1" value="1" inputmode="numeric">
+<small class="hint"><strong>Assumption:</strong> 1. TP-Link suggests planning to replace cards every few years.<sup><a href="#s7">[7]</a></sup></small></label>
+</div>
+<div>
+<label for="l-hub">Hub or NVR price ($)
+<input type="number" id="l-hub" min="0" step="0.01" value="0" inputmode="decimal">
+<small class="hint">0 if each camera records to its own card.</small></label>
+</div>
+<div>
+<label for="l-drive">Drive for hub/NVR, if not included ($)
+<input type="number" id="l-drive" min="0" step="0.01" value="0" inputmode="decimal"></label>
+</div>
+<div>
+<label for="l-other">Other one-time costs ($, optional)
+<input type="number" id="l-other" min="0" step="0.01" value="0" inputmode="decimal"></label>
+</div>
+</form>
+
+<div class="results" aria-live="polite">
+<div class="kv">
+<div><span>Cloud plan total</span><strong class="big" id="c-cloud"></strong></div>
+<div><span>Local storage total</span><strong class="big" id="c-local"></strong></div>
+<div><span>Difference</span><strong class="big" id="c-diff" style="font-size:1.25rem"></strong></div>
+<div><span>Cloud cost</span><strong id="c-avg"></strong></div>
+</div>
+<ul class="small" id="c-notes"></ul>
+</div>
+</div>
+
+<h2>Plan prices used (checked Dec 18, 2026)</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Plan</th><th>Monthly</th><th>Annual</th><th>Covers</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Ring Solo</td><td>$4.99</td><td>$49.99</td><td>One device</td><td><a href="#s1">[1]</a></td></tr>
+<tr><td>Ring Multi</td><td>$9.99</td><td>$99.99</td><td>All devices at one location</td><td><a href="#s1">[1]</a></td></tr>
+<tr><td>Ring Pro</td><td>$19.99</td><td>$199.99</td><td>All devices at one location, adds monitoring</td><td><a href="#s1">[1]</a></td></tr>
+<tr><td>Wyze Cam Plus</td><td>$3.99</td><td>$29.99</td><td>1 camera per license, max 3 licenses per account</td><td><a href="#s2">[2]</a></td></tr>
+<tr><td>Wyze Cam Unlimited</td><td>$9.99</td><td>$99.99</td><td>Unlimited cameras</td><td><a href="#s2">[2]</a></td></tr>
+<tr><td>Wyze Cam Unlimited Pro</td><td>$19.99</td><td>$199.99</td><td>Unlimited cameras</td><td><a href="#s2">[2]</a></td></tr>
+<tr><td>eufy Cloud Backup Basic</td><td>$3.99</td><td>$39.99</td><td>1 device</td><td><a href="#s3">[3]</a></td></tr>
+<tr><td>eufy Cloud Backup Plus</td><td>$13.99</td><td>$139.99</td><td>All devices</td><td><a href="#s3">[3]</a></td></tr>
+<tr><td>Arlo Smart Aware, single camera</td><td>$9.99</td><td>$95.88</td><td>Single camera</td><td><a href="#s4">[4]</a></td></tr>
+<tr><td>Arlo Smart Aware, unlimited</td><td>$19.99</td><td>$215.88</td><td>Unlimited cameras</td><td><a href="#s4">[4]</a></td></tr>
+<tr><td>Arlo Smart Secure</td><td>$29.99</td><td>$299.98</td><td>Unlimited cameras, adds monitoring</td><td><a href="#s4">[4]</a></td></tr>
+<tr><td>Google Home Premium Standard (formerly Nest Aware)</td><td>$10</td><td>$100</td><td>Whole home</td><td><a href="#s5">[5]</a></td></tr>
+<tr><td>Google Home Premium Advanced</td><td>$20</td><td>$200</td><td>Whole home</td><td><a href="#s5">[5]</a></td></tr>
+<tr><td>Tapo Care Premium</td><td>from $3.49</td><td>from $34.99</td><td>Listed for 1 to 10 cameras</td><td><a href="#s6">[6]</a></td></tr>
+</tbody></table></div>
+<p class="small">US prices before tax. Plans that include professional monitoring (Ring Pro, Arlo Smart Secure, Wyze Cam Unlimited Pro) cost more because they add services beyond video storage. Google renamed Nest Aware to Google Home Premium in October 2025.<sup><a href="#s8">[8]</a></sup></p>
+
+<h2>What this comparison leaves out</h2>
+<ul>
+<li><strong>Cloud plans can include more than storage</strong>, such as AI detection, richer alerts or professional monitoring. Compare features, not just price.</li>
+<li><strong>Local storage has trade-offs:</strong> footage stored in or next to the camera can be lost if the camera is stolen, and finding events may mean reviewing footage yourself. Wyze, for example, says local recordings must be reviewed manually to find specific events.<sup><a href="#s9">[9]</a></sup> A hub or NVR keeps footage indoors; see <a href="sd-card-vs-hub-vs-nvr.html">SD card vs hub vs NVR</a>.</li>
+<li><strong>Camera prices aren't included</strong> on either side, because you need cameras either way.</li>
+</ul>
+
+<h2>Sources</h2>
+<ol class="sources">
+<li id="s1">Ring, "Ring Protect Plans": <a href="https://ring.com/plans" rel="noopener">ring.com/plans</a></li>
+<li id="s2">Wyze, "Wyze Services Comparison": <a href="https://www.wyze.com/pages/wyze-services-comparison" rel="noopener">wyze.com</a></li>
+<li id="s3">eufy, "eufy Cloud Storage": <a href="https://www.eufy.com/cloud-storage" rel="noopener">eufy.com/cloud-storage</a></li>
+<li id="s4">Arlo, "Arlo Secure Plans &amp; Features": <a href="https://arlo.com/en-us/arlosecure.html" rel="noopener">arlo.com</a></li>
+<li id="s5">Google Store, "Google Home Premium Subscription": <a href="https://store.google.com/product/google_home_premium?hl=en-US" rel="noopener">store.google.com</a></li>
+<li id="s6">TP-Link Tapo Store, "Tapo Care": <a href="https://us.store.tapo.com/pages/tapo-care" rel="noopener">us.store.tapo.com</a></li>
+<li id="s7">TP-Link, "microSD Card Compatibility for Tapo and Kasa Security Cameras": <a href="https://www.tp-link.com/us/support/faq/3048/" rel="noopener">tp-link.com</a></li>
+<li id="s8">Google blog, "Get the details on the new Google Home Premium subscription service" (Oct 1, 2025): <a href="https://blog.google/products-and-platforms/devices/google-nest/googe-home-premium-google-ai-pro-subscription/" rel="noopener">blog.google</a></li>
+<li id="s9">Wyze Support, "Is 24/7 Local Recording going away?": <a href="https://support.wyze.com/hc/en-us/articles/32776621952539-Is-24-7-Local-Recording-going-away" rel="noopener">support.wyze.com</a></li>
+</ol>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<a href="about.html">About</a><a href="disclosure.html">Affiliate disclosure</a><a href="storage-calculator.html">Storage calculator</a><a href="cost-calculator.html">5-year cost calculator</a>
+<p>NoSubCams is an independent research site. We don't claim hands-on testing; every spec and price links to its source. Prices checked December 2026 and may change.</p>
+</div></footer>
+</body>
+</html>
