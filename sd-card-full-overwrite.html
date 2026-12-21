@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Happens When a Security Camera SD Card Is Full? Overwrite and Loop Recording | NoSubCams</title>
+<meta name="description" content="When a camera's microSD card fills up, Wyze, Reolink, Tapo and eufy overwrite the oldest footage. What each brand says, how long a card lasts before overwriting, and what to check if new footage isn't recorded.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230f5c8c%22/><circle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22white%22/><circle cx=%2216%22 cy=%2216%22 r=%223%22 fill=%22%230f5c8c%22/></svg>">
+<link rel="canonical" href="https://two3six.github.io/nosubcams/sd-card-full-overwrite.html">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">NoSub<span>Cams</span></a>
+<nav class="main" aria-label="Main">
+<a href="storage-calculator.html">Storage calculator</a>
+<a href="wyze-without-cam-plus.html">Wyze without Cam Plus</a>
+<a href="cost-calculator.html">5-year cost</a>
+<a href="sd-card-vs-hub-vs-nvr.html">SD vs hub vs NVR</a>
+<a href="about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>What happens when a security camera's SD card is full?</h1>
+<p class="lead">On the brands checked here, a full card doesn't stop recording by default: the camera writes over the oldest footage and keeps going. This page collects what Wyze, Reolink, TP-Link (Tapo) and eufy say, and what to check if old footage isn't being replaced.</p>
+
+<div class="note"><strong>Short answer:</strong> with overwrite (also called loop recording) on, the oldest recordings are deleted to make room for new ones, so recording continues.<sup><a href="#s1">[1]</a></sup><sup><a href="#s2">[2]</a></sup><sup><a href="#s4">[4]</a></sup><sup><a href="#s5">[5]</a></sup> If playback shows only old footage and nothing new, the usual causes are an overwrite setting that is off, or a card that is incompatible, counterfeit or failing.<sup><a href="#s3">[3]</a></sup><sup><a href="#s4">[4]</a></sup></div>
+
+<h2>What each brand says</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Brand</th><th>When local storage is full</th><th>Setting to check</th></tr></thead>
+<tbody>
+<tr><td>Wyze</td><td>"When the microSD card is full, it will overwrite the oldest footage and roll forward." Wyze notes continuous recording to the card is not available on most battery-powered Wyze Cams.<sup><a href="#s1">[1]</a></sup></td><td>Recording to the microSD card must be turned on, with Continuous or Events Only chosen.<sup><a href="#s1">[1]</a></sup></td></tr>
+<tr><td>Reolink</td><td>"The answer is Yes. Reolink devices support overwriting old files when full." Many models let you set an overwrite duration, so files are overwritten after a set number of days.<sup><a href="#s2">[2]</a></sup></td><td>Overwrite can be turned off. In the Reolink app: device settings &gt; Storage &gt; Overwrite Recordings, then set the interval or toggle.<sup><a href="#s6">[6]</a></sup></td></tr>
+<tr><td>Tapo (TP-Link)</td><td>"When Loop Recording is enabled, your camera will automatically overwrite the oldest footage once the card is full, so recording never stops."<sup><a href="#s4">[4]</a></sup></td><td>Loop Recording must be enabled for that to happen.<sup><a href="#s4">[4]</a></sup></td></tr>
+<tr><td>eufy</td><td>For the eufyCam S3 Pro, eufy says that when storage is full it "will continue recording videos by overwriting the oldest recordings," and suggests adding an HDD or SSD to HomeBase 3 to keep recordings longer.<sup><a href="#s5">[5]</a></sup></td><td>Check the support article for your own eufy model; this statement is for the S3 Pro.</td></tr>
+</tbody></table></div>
+<p class="small">Quoted from each manufacturer's support page, checked December 20, 2026. Behavior can differ by model and firmware, so check the support page for your camera.</p>
+
+<h2>How long before old footage is overwritten?</h2>
+<p>That depends on the card size, the video quality and whether the camera records continuously or only on events. TP-Link publishes estimated hours of 24-hour recording by card size; for example:<sup><a href="#s4">[4]</a></sup></p>
+<div class="tablewrap"><table>
+<thead><tr><th>Tapo video quality</th><th>32 GB</th><th>128 GB</th><th>256 GB</th><th>512 GB</th></tr></thead>
+<tbody>
+<tr><td>8MP (4K) at 15 fps</td><td>24 h</td><td>96 h</td><td>192 h</td><td>384 h</td></tr>
+<tr><td>4MP (2K) at 15 fps</td><td>48 h</td><td>192 h</td><td>384 h</td><td>768 h</td></tr>
+<tr><td>2MP (1080p) at 15 fps</td><td>96 h</td><td>384 h</td><td>768 h</td><td>1,536 h</td></tr>
+</tbody></table></div>
+<p>So on a 32 GB card, a 4K Tapo recording continuously would start overwriting after about a day, while a 1080p camera on 256 GB would keep about a month. TP-Link notes actual time varies with scene complexity, motion, frame rate and resolution.<sup><a href="#s4">[4]</a></sup> Wyze says a 256 GB card holds "roughly 2-3 weeks" of playback recording.<sup><a href="#s1">[1]</a></sup></p>
+<p>To estimate for your own cameras, use the <a href="storage-calculator.html">storage calculator</a>. To keep footage longer, record events only where that suits you (Wyze suggests Events Only to preserve space<sup><a href="#s1">[1]</a></sup>), or use a hub or NVR with a larger drive (<a href="sd-card-vs-hub-vs-nvr.html">SD card vs hub vs NVR</a>).</p>
+<div class="note"><strong>If you need footage from a specific day,</strong> copy it off the card before it is overwritten. Overwriting is automatic, so the window is only as long as the card lasts.</div>
+
+<h2>Checklist: card full but new footage isn't recording</h2>
+<ul class="check">
+<li><strong>Check the overwrite setting.</strong> Reolink lists "Overwrite is not enabled" as the first cause when old recordings don't erase themselves,<sup><a href="#s3">[3]</a></sup> and TP-Link ties automatic overwriting to Loop Recording being enabled.<sup><a href="#s4">[4]</a></sup></li>
+<li><strong>Check the card meets the camera's requirements.</strong> Reolink lists an incompatible or defective SD card as the second cause.<sup><a href="#s3">[3]</a></sup> TP-Link requires at least Class 10 (U1/V10) and strongly recommends High Endurance, Max Endurance or Pro Endurance cards for continuous recording.<sup><a href="#s4">[4]</a></sup></li>
+<li><strong>Rule out a fake card.</strong> TP-Link says counterfeit cards are "a leading cause" of unrecognized cards, formatting failures, or cameras unable to overwrite recordings, and recommends buying from an authorized seller and testing the card right after purchase.<sup><a href="#s4">[4]</a></sup></li>
+<li><strong>Check the card is within the supported size.</strong> TP-Link says Tapo cameras and hubs generally support up to 512 GB and Kasa cameras up to 256 GB, varying by model.<sup><a href="#s4">[4]</a></sup> Wyze limits vary by model; see <a href="wyze-without-cam-plus.html">Using Wyze without Cam Plus</a>.</li>
+<li><strong>Format the card in the camera's app</strong> after saving anything you want to keep. Wyze includes formatting in its microSD troubleshooting steps.<sup><a href="#s7">[7]</a></sup></li>
+<li><strong>Plan for card wear.</strong> TP-Link notes flash memory has a limited number of write cycles and suggests planning to replace cards every few years.<sup><a href="#s4">[4]</a></sup></li>
+</ul>
+
+<p>Related: <a href="record-without-internet.html">do cameras keep recording without internet?</a> · <a href="storage-calculator.html">storage calculator</a></p>
+
+<h2>Sources</h2>
+<ol class="sources">
+<li id="s1">Wyze Support, "MicroSD and Continuous Recording on Wyze Cam v1/v2 and Pan v1" (overwrite when full, card capacity, Events Only tip): <a href="https://support.wyze.com/hc/en-us/articles/360029728632-MicroSD-and-Continuous-Recording-on-Wyze-Cam-v1-v2-and-Pan-v1" rel="noopener">support.wyze.com</a></li>
+<li id="s2">Reolink Support, "Will Reolink Device Overwrite Old Files When it's Full": <a href="https://support.reolink.com/articles/900000642306-Will-Reolink-Device-Overwrite-Old-Files-When-it-s-Full/" rel="noopener">support.reolink.com</a></li>
+<li id="s3">Reolink Support, "Cameras Cannot Overwrite the Old Recording When the SD Card is Full": <a href="https://support.reolink.com/articles/900002166786-Cameras-Cannot-Overwrite-the-Old-Recording-When-the-SD-Card-is-Full/" rel="noopener">support.reolink.com</a></li>
+<li id="s4">TP-Link, "microSD Card Compatibility for Tapo and Kasa Security Cameras" (loop recording, card requirements, fake cards, recording hours; updated Nov 4, 2026): <a href="https://www.tp-link.com/us/support/faq/3048/" rel="noopener">tp-link.com</a></li>
+<li id="s5">eufy Support, "What happens to the video recordings from my eufyCam S3 Pro when the storage is full?": <a href="https://service.eufy.com/article-description/What-happens-to-the-video-recordings-from-my-eufyCam-S3-Pro-when-the-storage-is-full" rel="noopener">service.eufy.com</a></li>
+<li id="s6">Reolink Support, "How to Enable/Disable microSD Card/HDD Overwrite": <a href="https://support.reolink.com/articles/900000639986-How-to-Enable-or-Disable-microSD-Card-HDD-Overwrite-on-Reolink-Devices/" rel="noopener">support.reolink.com</a></li>
+<li id="s7">Wyze Support, "Wyze Cam Floodlight v2 MicroSD Card Troubleshooting": <a href="https://support.wyze.com/hc/en-us/articles/22288573704859-MicroSD-Card-Troubleshooting" rel="noopener">support.wyze.com</a></li>
+</ol>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<a href="about.html">About</a><a href="disclosure.html">Affiliate disclosure</a><a href="storage-calculator.html">Storage calculator</a><a href="cost-calculator.html">5-year cost calculator</a><a href="sd-card-full-overwrite.html">SD card full?</a><a href="record-without-internet.html">Recording without internet</a>
+<p>NoSubCams is an independent research site. We don't claim hands-on testing; every spec and price links to its source. Prices checked December 2026 and may change.</p>
+</div></footer>
+</body>
+</html>
